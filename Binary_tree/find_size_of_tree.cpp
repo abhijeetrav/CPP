@@ -24,7 +24,7 @@ int sum(Node* root){
 }
 int size(Node* root){
     if(root==NULL) return 0;
-    return root->val+size(root->left)+size(root->right);
+    return 1+size(root->left)+size(root->right);
 }
 int main(){
     Node* a= new Node(1);
