@@ -14,16 +14,23 @@ public:
 };
 void preorder(Node* root){
     if(root==NULL) return;
-    cout<<root->val<<endl;
+    cout<<root->val<<endl; 
     preorder(root->left);
     preorder(root->right);
 
 }
 void inorder(Node* root){
     if(root==NULL) return;
-    cout<<root->val<<endl;
     inorder(root->left);
+    cout<<root->val<<endl;
     inorder(root->right);
+
+}
+void postorder(Node* root){
+    if(root==NULL) return;
+    postorder(root->left);
+    postorder(root->right);
+    cout<<root->val<<endl;
 
 }
 int main(){
@@ -44,5 +51,7 @@ int main(){
     preorder(a);
     cout<<endl;
     inorder(a);
+    cout<<endl;
+    postorder(a);
     cout<<endl;
 }
