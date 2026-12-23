@@ -4,7 +4,8 @@
 #include <stack>
 using namespace std;
 
-class solution{
+class solution
+{
 public:
     void reorder_queue(queue<int> &q)
     {
@@ -12,7 +13,8 @@ public:
         deque<int> dq;
 
         // Store first half
-        for (int i = 0; i < n / 2; i++){
+        for (int i = 0; i < n / 2; i++)
+        {
             dq.push_back(q.front());
             q.pop();
         }

@@ -37,12 +37,22 @@ public:
 //     postorder(root->right);
 //     cout << root->val << endl;
 // }
-void nthlevel(Node* root,int curr,int level){
+int levels(Node* root){
+    if(root==NULL) return 0;
+    return 1+max(levels(root->left),levels(root->right));
+}
+void nthlevel(Node* root,int curr,int level){ //not optimize code source
     if(root==NULL) return;
     if(curr==level) cout<<root->val<<" ";
     nthlevel(root->left,curr+1,level);//left
     nthlevel(root->right,curr+1,level);//right
 
+}
+void levelOrder(Node* root){
+    int n=levels(root);
+    for(int i=1;i<=n;i++){
+        nthlevel(root,1,i);
+    }
 }
 int main(){
     Node *a = new Node(1);
@@ -65,5 +75,10 @@ int main(){
     // cout << endl;
     // postorder(a);
     // cout << endl;
+    nthlevel(a,1,1);
+    cout<<endl;
+
+    nthlevel(a,1,2);
+    cout<<endl;
     nthlevel(a,1,3);
 }
